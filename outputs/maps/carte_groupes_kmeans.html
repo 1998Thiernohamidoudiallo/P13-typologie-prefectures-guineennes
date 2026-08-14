@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9dd3667fc821b983d05067b500bddde4 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+position: fixed;
+bottom: 40px;
+left: 40px;
+width: 190px;
+height: 100px;
+background-color: white;
+border:2px solid grey;
+z-index:9999;
+font-size:14px;
+padding:10px;
+">
+<b>Groupes K-Means</b><br>
+<span style="color:red;">●</span> Groupe 1<br>
+<span style="color:blue;">●</span> Groupe 2
+</div>
+    
+            <div class="folium-map" id="map_9dd3667fc821b983d05067b500bddde4" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9dd3667fc821b983d05067b500bddde4 = L.map(
+                "map_9dd3667fc821b983d05067b500bddde4",
+                {
+                    center: [10.5, -11.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_fa08ebb75910b380e80813dd5212406e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_fa08ebb75910b380e80813dd5212406e.addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+            var circle_marker_abacf70b444d1b7759897710f431eb51 = L.circleMarker(
+                [10.18, -14.04],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_8b32e42d2055338af9e110440d504e2b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_578f42b02e205f525e45f5e55ec89f6b = $(`<div id="html_578f42b02e205f525e45f5e55ec89f6b" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Boffa<br>     <b>Région :</b> Boké<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_8b32e42d2055338af9e110440d504e2b.setContent(html_578f42b02e205f525e45f5e55ec89f6b);
+            
+        
+
+        circle_marker_abacf70b444d1b7759897710f431eb51.bindPopup(popup_8b32e42d2055338af9e110440d504e2b)
+        ;
+
+        
+    
+    
+            circle_marker_abacf70b444d1b7759897710f431eb51.bindTooltip(
+                `<div>
+                     Boffa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34b8db4326e63362ec292ae2e185fd71 = L.circleMarker(
+                [10.94, -14.3],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_274b2b39cdc3737029183f9b9f14e899 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_322b71056113545d41207304ce7ee533 = $(`<div id="html_322b71056113545d41207304ce7ee533" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Boké<br>     <b>Région :</b> Boké<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_274b2b39cdc3737029183f9b9f14e899.setContent(html_322b71056113545d41207304ce7ee533);
+            
+        
+
+        circle_marker_34b8db4326e63362ec292ae2e185fd71.bindPopup(popup_274b2b39cdc3737029183f9b9f14e899)
+        ;
+
+        
+    
+    
+            circle_marker_34b8db4326e63362ec292ae2e185fd71.bindTooltip(
+                `<div>
+                     Boké
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3187f798de11687a88c92cacd49319ef = L.circleMarker(
+                [10.37, -13.58],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_2f8382039c0c88b86ce3b661c2cf26fa = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_faf5e18e7f3d6b91dc331c61f7f0fe2f = $(`<div id="html_faf5e18e7f3d6b91dc331c61f7f0fe2f" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Fria<br>     <b>Région :</b> Boké<br>     <b>Groupe K-Means :</b> 1     </div>`)[0];
+                popup_2f8382039c0c88b86ce3b661c2cf26fa.setContent(html_faf5e18e7f3d6b91dc331c61f7f0fe2f);
+            
+        
+
+        circle_marker_3187f798de11687a88c92cacd49319ef.bindPopup(popup_2f8382039c0c88b86ce3b661c2cf26fa)
+        ;
+
+        
+    
+    
+            circle_marker_3187f798de11687a88c92cacd49319ef.bindTooltip(
+                `<div>
+                     Fria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a933643878de197e259b955e90e081b = L.circleMarker(
+                [11.75, -13.2],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_be59df39ffbf59184cf51157aeebf896 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0f242489c16fc4f2f89249e7679d5821 = $(`<div id="html_0f242489c16fc4f2f89249e7679d5821" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Gaoual<br>     <b>Région :</b> Boké<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_be59df39ffbf59184cf51157aeebf896.setContent(html_0f242489c16fc4f2f89249e7679d5821);
+            
+        
+
+        circle_marker_1a933643878de197e259b955e90e081b.bindPopup(popup_be59df39ffbf59184cf51157aeebf896)
+        ;
+
+        
+    
+    
+            circle_marker_1a933643878de197e259b955e90e081b.bindTooltip(
+                `<div>
+                     Gaoual
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9eb96728cbde701d0a3daf7a3a0ea7c9 = L.circleMarker(
+                [12.48, -13.3],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_0a06d61f2923d5d90618eb6f685dc0ac = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f95dd40daa27e97055e313a5379eb148 = $(`<div id="html_f95dd40daa27e97055e313a5379eb148" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Koundara<br>     <b>Région :</b> Boké<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_0a06d61f2923d5d90618eb6f685dc0ac.setContent(html_f95dd40daa27e97055e313a5379eb148);
+            
+        
+
+        circle_marker_9eb96728cbde701d0a3daf7a3a0ea7c9.bindPopup(popup_0a06d61f2923d5d90618eb6f685dc0ac)
+        ;
+
+        
+    
+    
+            circle_marker_9eb96728cbde701d0a3daf7a3a0ea7c9.bindTooltip(
+                `<div>
+                     Koundara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5142d86adf308bd6ce721d5b72e09cee = L.circleMarker(
+                [10.74, -11.11],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_2c9f3de4354c074256d2d181bab09aab = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a30f0e791a813b02d17a5eefdea84ee8 = $(`<div id="html_a30f0e791a813b02d17a5eefdea84ee8" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Dabola<br>     <b>Région :</b> Faranah<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_2c9f3de4354c074256d2d181bab09aab.setContent(html_a30f0e791a813b02d17a5eefdea84ee8);
+            
+        
+
+        circle_marker_5142d86adf308bd6ce721d5b72e09cee.bindPopup(popup_2c9f3de4354c074256d2d181bab09aab)
+        ;
+
+        
+    
+    
+            circle_marker_5142d86adf308bd6ce721d5b72e09cee.bindTooltip(
+                `<div>
+                     Dabola
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_747b52dfbd84fc318a5922ef31c2bb8a = L.circleMarker(
+                [11.3, -10.72],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_d52a558b1fd60e21ac0be92e894ee527 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a892b06aba166fc2c50b22ad5ec2d947 = $(`<div id="html_a892b06aba166fc2c50b22ad5ec2d947" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Dinguiraye<br>     <b>Région :</b> Faranah<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_d52a558b1fd60e21ac0be92e894ee527.setContent(html_a892b06aba166fc2c50b22ad5ec2d947);
+            
+        
+
+        circle_marker_747b52dfbd84fc318a5922ef31c2bb8a.bindPopup(popup_d52a558b1fd60e21ac0be92e894ee527)
+        ;
+
+        
+    
+    
+            circle_marker_747b52dfbd84fc318a5922ef31c2bb8a.bindTooltip(
+                `<div>
+                     Dinguiraye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03d2728eb4985784e635555a677107e9 = L.circleMarker(
+                [10.04, -10.74],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_dc8dab3a197e4b63f29c8ef7f2981a82 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8744e8dea09b2d934b0b2000c286653b = $(`<div id="html_8744e8dea09b2d934b0b2000c286653b" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Faranah<br>     <b>Région :</b> Faranah<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_dc8dab3a197e4b63f29c8ef7f2981a82.setContent(html_8744e8dea09b2d934b0b2000c286653b);
+            
+        
+
+        circle_marker_03d2728eb4985784e635555a677107e9.bindPopup(popup_dc8dab3a197e4b63f29c8ef7f2981a82)
+        ;
+
+        
+    
+    
+            circle_marker_03d2728eb4985784e635555a677107e9.bindTooltip(
+                `<div>
+                     Faranah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_453e4aef647300c4bfa1ba6514c007a1 = L.circleMarker(
+                [9.18, -10.1],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_9593b97ab29c5181353a4ea679f0f78a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_75f28d8180af80c931b0d99421e44939 = $(`<div id="html_75f28d8180af80c931b0d99421e44939" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Kissidougou<br>     <b>Région :</b> Faranah<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_9593b97ab29c5181353a4ea679f0f78a.setContent(html_75f28d8180af80c931b0d99421e44939);
+            
+        
+
+        circle_marker_453e4aef647300c4bfa1ba6514c007a1.bindPopup(popup_9593b97ab29c5181353a4ea679f0f78a)
+        ;
+
+        
+    
+    
+            circle_marker_453e4aef647300c4bfa1ba6514c007a1.bindTooltip(
+                `<div>
+                     Kissidougou
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f602424de7de23050b4ede2648ceb41a = L.circleMarker(
+                [10.38, -9.31],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_765bc496449c7c74dcda4460d4b6c4ed = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4cbd3e5b37dc9650bd19bc1e54f3c80a = $(`<div id="html_4cbd3e5b37dc9650bd19bc1e54f3c80a" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Kankan<br>     <b>Région :</b> Kankan<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_765bc496449c7c74dcda4460d4b6c4ed.setContent(html_4cbd3e5b37dc9650bd19bc1e54f3c80a);
+            
+        
+
+        circle_marker_f602424de7de23050b4ede2648ceb41a.bindPopup(popup_765bc496449c7c74dcda4460d4b6c4ed)
+        ;
+
+        
+    
+    
+            circle_marker_f602424de7de23050b4ede2648ceb41a.bindTooltip(
+                `<div>
+                     Kankan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfd13e54ab06115e7000b1294745bece = L.circleMarker(
+                [9.27, -9.01],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_183935f118081f3e8e9dcc4fb631a77c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3b8350c132e041380eef725780d739aa = $(`<div id="html_3b8350c132e041380eef725780d739aa" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Kérouané<br>     <b>Région :</b> Kankan<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_183935f118081f3e8e9dcc4fb631a77c.setContent(html_3b8350c132e041380eef725780d739aa);
+            
+        
+
+        circle_marker_dfd13e54ab06115e7000b1294745bece.bindPopup(popup_183935f118081f3e8e9dcc4fb631a77c)
+        ;
+
+        
+    
+    
+            circle_marker_dfd13e54ab06115e7000b1294745bece.bindTooltip(
+                `<div>
+                     Kérouané
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f3c680d7403e08c4bc591565b8c100f3 = L.circleMarker(
+                [10.65, -9.89],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_f3c3fd886f9edaf382cffefa49437e88 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_13ac20f9873b8b7f2795aa9aa0029393 = $(`<div id="html_13ac20f9873b8b7f2795aa9aa0029393" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Kouroussa<br>     <b>Région :</b> Kankan<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_f3c3fd886f9edaf382cffefa49437e88.setContent(html_13ac20f9873b8b7f2795aa9aa0029393);
+            
+        
+
+        circle_marker_f3c680d7403e08c4bc591565b8c100f3.bindPopup(popup_f3c3fd886f9edaf382cffefa49437e88)
+        ;
+
+        
+    
+    
+            circle_marker_f3c680d7403e08c4bc591565b8c100f3.bindTooltip(
+                `<div>
+                     Kouroussa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_08c0a6d29f5c354a554b003386c4fe3d = L.circleMarker(
+                [10.62, -8.68],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_e2f1efa948212ebcacfbafe75e8dd7fe = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1b31b4f8e8f481e790447bd98d6214cb = $(`<div id="html_1b31b4f8e8f481e790447bd98d6214cb" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Mandiana<br>     <b>Région :</b> Kankan<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_e2f1efa948212ebcacfbafe75e8dd7fe.setContent(html_1b31b4f8e8f481e790447bd98d6214cb);
+            
+        
+
+        circle_marker_08c0a6d29f5c354a554b003386c4fe3d.bindPopup(popup_e2f1efa948212ebcacfbafe75e8dd7fe)
+        ;
+
+        
+    
+    
+            circle_marker_08c0a6d29f5c354a554b003386c4fe3d.bindTooltip(
+                `<div>
+                     Mandiana
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0940238724edc127e35a916b2af575d6 = L.circleMarker(
+                [11.42, -9.17],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_5a8ab18c67c97c65c1ea3b018d3c9a5d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_889492a05cdb1298f473c4e913f44d69 = $(`<div id="html_889492a05cdb1298f473c4e913f44d69" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Siguiri<br>     <b>Région :</b> Kankan<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_5a8ab18c67c97c65c1ea3b018d3c9a5d.setContent(html_889492a05cdb1298f473c4e913f44d69);
+            
+        
+
+        circle_marker_0940238724edc127e35a916b2af575d6.bindPopup(popup_5a8ab18c67c97c65c1ea3b018d3c9a5d)
+        ;
+
+        
+    
+    
+            circle_marker_0940238724edc127e35a916b2af575d6.bindTooltip(
+                `<div>
+                     Siguiri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1a1f6afb31b98be678698b313398e9c = L.circleMarker(
+                [9.7, -13.38],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_5c1ead1f853ef6955855c51e8ccd4492 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e908c4fdada3b51ca98ae2d7820bd581 = $(`<div id="html_e908c4fdada3b51ca98ae2d7820bd581" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Coyah<br>     <b>Région :</b> Kindia<br>     <b>Groupe K-Means :</b> 1     </div>`)[0];
+                popup_5c1ead1f853ef6955855c51e8ccd4492.setContent(html_e908c4fdada3b51ca98ae2d7820bd581);
+            
+        
+
+        circle_marker_e1a1f6afb31b98be678698b313398e9c.bindPopup(popup_5c1ead1f853ef6955855c51e8ccd4492)
+        ;
+
+        
+    
+    
+            circle_marker_e1a1f6afb31b98be678698b313398e9c.bindTooltip(
+                `<div>
+                     Coyah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_95dd199c6a8452d0ca26c8f8a572bfac = L.circleMarker(
+                [9.79, -13.52],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_a29b68a0b0d70100840b2ceab496cf80 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fa5299be030a1088fd47a0dfbcb9dbf0 = $(`<div id="html_fa5299be030a1088fd47a0dfbcb9dbf0" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Dubréka<br>     <b>Région :</b> Kindia<br>     <b>Groupe K-Means :</b> 1     </div>`)[0];
+                popup_a29b68a0b0d70100840b2ceab496cf80.setContent(html_fa5299be030a1088fd47a0dfbcb9dbf0);
+            
+        
+
+        circle_marker_95dd199c6a8452d0ca26c8f8a572bfac.bindPopup(popup_a29b68a0b0d70100840b2ceab496cf80)
+        ;
+
+        
+    
+    
+            circle_marker_95dd199c6a8452d0ca26c8f8a572bfac.bindTooltip(
+                `<div>
+                     Dubréka
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca64eb30af4aebd2e0eb18f3a97b020d = L.circleMarker(
+                [9.43, -13.09],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_b4bf6e9f25e58cc0d0a2d78a6052287f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1fa240e7e40d4eb97f882aab117ee177 = $(`<div id="html_1fa240e7e40d4eb97f882aab117ee177" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Forécariah<br>     <b>Région :</b> Kindia<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_b4bf6e9f25e58cc0d0a2d78a6052287f.setContent(html_1fa240e7e40d4eb97f882aab117ee177);
+            
+        
+
+        circle_marker_ca64eb30af4aebd2e0eb18f3a97b020d.bindPopup(popup_b4bf6e9f25e58cc0d0a2d78a6052287f)
+        ;
+
+        
+    
+    
+            circle_marker_ca64eb30af4aebd2e0eb18f3a97b020d.bindTooltip(
+                `<div>
+                     Forécariah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_888a120ea50b2defd90553e2ba235149 = L.circleMarker(
+                [10.06, -12.87],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_0bd1fbf715b450de90f1daf17b092708 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f5136fc9b6e1f33d34e0a378c9f0c01a = $(`<div id="html_f5136fc9b6e1f33d34e0a378c9f0c01a" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Kindia<br>     <b>Région :</b> Kindia<br>     <b>Groupe K-Means :</b> 1     </div>`)[0];
+                popup_0bd1fbf715b450de90f1daf17b092708.setContent(html_f5136fc9b6e1f33d34e0a378c9f0c01a);
+            
+        
+
+        circle_marker_888a120ea50b2defd90553e2ba235149.bindPopup(popup_0bd1fbf715b450de90f1daf17b092708)
+        ;
+
+        
+    
+    
+            circle_marker_888a120ea50b2defd90553e2ba235149.bindTooltip(
+                `<div>
+                     Kindia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2efbaf6b6bd38327f932d40c78eef62 = L.circleMarker(
+                [11.0, -13.33],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_2a1ade57c968a5ddd9e88aaf00e67c5e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0d0b83d380e909b30bf5a2ae6f2bba56 = $(`<div id="html_0d0b83d380e909b30bf5a2ae6f2bba56" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Télimélé<br>     <b>Région :</b> Kindia<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_2a1ade57c968a5ddd9e88aaf00e67c5e.setContent(html_0d0b83d380e909b30bf5a2ae6f2bba56);
+            
+        
+
+        circle_marker_f2efbaf6b6bd38327f932d40c78eef62.bindPopup(popup_2a1ade57c968a5ddd9e88aaf00e67c5e)
+        ;
+
+        
+    
+    
+            circle_marker_f2efbaf6b6bd38327f932d40c78eef62.bindTooltip(
+                `<div>
+                     Télimélé
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a6a05156a20725cd939b5d2e6597e91 = L.circleMarker(
+                [11.58, -11.9],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_8efca1f47ab25dacd011ba38fb0a64db = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_97066ea0b652fa22028d81de47b19626 = $(`<div id="html_97066ea0b652fa22028d81de47b19626" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Koubia<br>     <b>Région :</b> Labé<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_8efca1f47ab25dacd011ba38fb0a64db.setContent(html_97066ea0b652fa22028d81de47b19626);
+            
+        
+
+        circle_marker_1a6a05156a20725cd939b5d2e6597e91.bindPopup(popup_8efca1f47ab25dacd011ba38fb0a64db)
+        ;
+
+        
+    
+    
+            circle_marker_1a6a05156a20725cd939b5d2e6597e91.bindTooltip(
+                `<div>
+                     Koubia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cd3075c5e58f558b09be54986cba319 = L.circleMarker(
+                [11.32, -12.29],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_e9047141ea7507d5e477d0ead596caec = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4fd89cf89e7d793be4de6992709f5307 = $(`<div id="html_4fd89cf89e7d793be4de6992709f5307" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Labé<br>     <b>Région :</b> Labé<br>     <b>Groupe K-Means :</b> 1     </div>`)[0];
+                popup_e9047141ea7507d5e477d0ead596caec.setContent(html_4fd89cf89e7d793be4de6992709f5307);
+            
+        
+
+        circle_marker_8cd3075c5e58f558b09be54986cba319.bindPopup(popup_e9047141ea7507d5e477d0ead596caec)
+        ;
+
+        
+    
+    
+            circle_marker_8cd3075c5e58f558b09be54986cba319.bindTooltip(
+                `<div>
+                     Labé
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8d86702bcbf5db9ec2cef0a5a50222b = L.circleMarker(
+                [11.42, -12.68],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_90de365eef836873b31219dbf1a6be3a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_aecbd4987232df4f28d495dc2424f10c = $(`<div id="html_aecbd4987232df4f28d495dc2424f10c" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Lélouma<br>     <b>Région :</b> Labé<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_90de365eef836873b31219dbf1a6be3a.setContent(html_aecbd4987232df4f28d495dc2424f10c);
+            
+        
+
+        circle_marker_d8d86702bcbf5db9ec2cef0a5a50222b.bindPopup(popup_90de365eef836873b31219dbf1a6be3a)
+        ;
+
+        
+    
+    
+            circle_marker_d8d86702bcbf5db9ec2cef0a5a50222b.bindTooltip(
+                `<div>
+                     Lélouma
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bba7808e112b02c496b3bffd8f0112df = L.circleMarker(
+                [12.08, -12.3],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_f4f82e7a532c6ee9579d5a6a4c4d7344 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_41fcca54c768723471520687301a13e6 = $(`<div id="html_41fcca54c768723471520687301a13e6" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Mali<br>     <b>Région :</b> Labé<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_f4f82e7a532c6ee9579d5a6a4c4d7344.setContent(html_41fcca54c768723471520687301a13e6);
+            
+        
+
+        circle_marker_bba7808e112b02c496b3bffd8f0112df.bindPopup(popup_f4f82e7a532c6ee9579d5a6a4c4d7344)
+        ;
+
+        
+    
+    
+            circle_marker_bba7808e112b02c496b3bffd8f0112df.bindTooltip(
+                `<div>
+                     Mali
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e8962eafac6d05c1a1c93c39f28525cc = L.circleMarker(
+                [11.45, -11.67],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_7a47531008332e4b0b78c8a39e95513c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_376df54809c84c555b692d2bac1081ec = $(`<div id="html_376df54809c84c555b692d2bac1081ec" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Tougué<br>     <b>Région :</b> Labé<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_7a47531008332e4b0b78c8a39e95513c.setContent(html_376df54809c84c555b692d2bac1081ec);
+            
+        
+
+        circle_marker_e8962eafac6d05c1a1c93c39f28525cc.bindPopup(popup_7a47531008332e4b0b78c8a39e95513c)
+        ;
+
+        
+    
+    
+            circle_marker_e8962eafac6d05c1a1c93c39f28525cc.bindTooltip(
+                `<div>
+                     Tougué
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c97ae7894f87f916d1164c22b94f3494 = L.circleMarker(
+                [10.68, -12.25],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_0599fd4b4c387f437807dafd0d4aeff9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a14bd34c1ff9296551adcd39e56efa22 = $(`<div id="html_a14bd34c1ff9296551adcd39e56efa22" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Dalaba<br>     <b>Région :</b> Mamou<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_0599fd4b4c387f437807dafd0d4aeff9.setContent(html_a14bd34c1ff9296551adcd39e56efa22);
+            
+        
+
+        circle_marker_c97ae7894f87f916d1164c22b94f3494.bindPopup(popup_0599fd4b4c387f437807dafd0d4aeff9)
+        ;
+
+        
+    
+    
+            circle_marker_c97ae7894f87f916d1164c22b94f3494.bindTooltip(
+                `<div>
+                     Dalaba
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7844370634cafb62292e6115f06ce175 = L.circleMarker(
+                [10.38, -12.08],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_30b7cce5c4fbe4fefe93d7cf2e574f64 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ec29f0b744f1139ada7b3e1736ed0498 = $(`<div id="html_ec29f0b744f1139ada7b3e1736ed0498" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Mamou<br>     <b>Région :</b> Mamou<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_30b7cce5c4fbe4fefe93d7cf2e574f64.setContent(html_ec29f0b744f1139ada7b3e1736ed0498);
+            
+        
+
+        circle_marker_7844370634cafb62292e6115f06ce175.bindPopup(popup_30b7cce5c4fbe4fefe93d7cf2e574f64)
+        ;
+
+        
+    
+    
+            circle_marker_7844370634cafb62292e6115f06ce175.bindTooltip(
+                `<div>
+                     Mamou
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a32cb42ab9b594e2092223ba3e4c248 = L.circleMarker(
+                [11.06, -12.4],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_296c0e66483e2e0071a575bbb3a4a0a7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5fc656ecc227836adb8a6dbd054cdd48 = $(`<div id="html_5fc656ecc227836adb8a6dbd054cdd48" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Pita<br>     <b>Région :</b> Mamou<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_296c0e66483e2e0071a575bbb3a4a0a7.setContent(html_5fc656ecc227836adb8a6dbd054cdd48);
+            
+        
+
+        circle_marker_5a32cb42ab9b594e2092223ba3e4c248.bindPopup(popup_296c0e66483e2e0071a575bbb3a4a0a7)
+        ;
+
+        
+    
+    
+            circle_marker_5a32cb42ab9b594e2092223ba3e4c248.bindTooltip(
+                `<div>
+                     Pita
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2bbd75b1415e4b00bf654ae9b0d56a14 = L.circleMarker(
+                [8.69, -8.63],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_da4b9b3ec73fd1af932d87fa5990ecc7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d071cdb48944111fcd57ccc58a2c0abc = $(`<div id="html_d071cdb48944111fcd57ccc58a2c0abc" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Beyla<br>     <b>Région :</b> N'Zérékoré<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_da4b9b3ec73fd1af932d87fa5990ecc7.setContent(html_d071cdb48944111fcd57ccc58a2c0abc);
+            
+        
+
+        circle_marker_2bbd75b1415e4b00bf654ae9b0d56a14.bindPopup(popup_da4b9b3ec73fd1af932d87fa5990ecc7)
+        ;
+
+        
+    
+    
+            circle_marker_2bbd75b1415e4b00bf654ae9b0d56a14.bindTooltip(
+                `<div>
+                     Beyla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ef746696363e022298a54e039de18f01 = L.circleMarker(
+                [8.57, -10.13],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_03f58a4adf9386d862a3d6321859f79a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_cca5650989263a2e1e43768caa51fe7c = $(`<div id="html_cca5650989263a2e1e43768caa51fe7c" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Guéckédou<br>     <b>Région :</b> N'Zérékoré<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_03f58a4adf9386d862a3d6321859f79a.setContent(html_cca5650989263a2e1e43768caa51fe7c);
+            
+        
+
+        circle_marker_ef746696363e022298a54e039de18f01.bindPopup(popup_03f58a4adf9386d862a3d6321859f79a)
+        ;
+
+        
+    
+    
+            circle_marker_ef746696363e022298a54e039de18f01.bindTooltip(
+                `<div>
+                     Guéckédou
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d29bc552e4a52358801d93f802e75f2 = L.circleMarker(
+                [7.8, -8.53],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_2c5d3885b5ff61780ec75bc2fcfca9f3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6e8f90592d170fe9cc51778f70136982 = $(`<div id="html_6e8f90592d170fe9cc51778f70136982" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Lola<br>     <b>Région :</b> N'Zérékoré<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_2c5d3885b5ff61780ec75bc2fcfca9f3.setContent(html_6e8f90592d170fe9cc51778f70136982);
+            
+        
+
+        circle_marker_3d29bc552e4a52358801d93f802e75f2.bindPopup(popup_2c5d3885b5ff61780ec75bc2fcfca9f3)
+        ;
+
+        
+    
+    
+            circle_marker_3d29bc552e4a52358801d93f802e75f2.bindTooltip(
+                `<div>
+                     Lola
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c20a9b481abf9bb584ccc9a97a1e6d81 = L.circleMarker(
+                [8.54, -9.47],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_a49d6cfcb81bdd7e5ecf3d968391cc4e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_447e1224cf91ddebe525e7cced5429c1 = $(`<div id="html_447e1224cf91ddebe525e7cced5429c1" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Macenta<br>     <b>Région :</b> N'Zérékoré<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_a49d6cfcb81bdd7e5ecf3d968391cc4e.setContent(html_447e1224cf91ddebe525e7cced5429c1);
+            
+        
+
+        circle_marker_c20a9b481abf9bb584ccc9a97a1e6d81.bindPopup(popup_a49d6cfcb81bdd7e5ecf3d968391cc4e)
+        ;
+
+        
+    
+    
+            circle_marker_c20a9b481abf9bb584ccc9a97a1e6d81.bindTooltip(
+                `<div>
+                     Macenta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48fd3dce2c8d8d487e10639f1a494558 = L.circleMarker(
+                [7.76, -8.82],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_598b4e39af9ec71a0a088edf660ce4e4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2213251283d6f17b2bf79660d0a5fc7d = $(`<div id="html_2213251283d6f17b2bf79660d0a5fc7d" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Nzérékoré<br>     <b>Région :</b> N'Zérékoré<br>     <b>Groupe K-Means :</b> 1     </div>`)[0];
+                popup_598b4e39af9ec71a0a088edf660ce4e4.setContent(html_2213251283d6f17b2bf79660d0a5fc7d);
+            
+        
+
+        circle_marker_48fd3dce2c8d8d487e10639f1a494558.bindPopup(popup_598b4e39af9ec71a0a088edf660ce4e4)
+        ;
+
+        
+    
+    
+            circle_marker_48fd3dce2c8d8d487e10639f1a494558.bindTooltip(
+                `<div>
+                     Nzérékoré
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa313d6299d88474ecbb918819f26c51 = L.circleMarker(
+                [7.56, -9.31],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_9dd3667fc821b983d05067b500bddde4);
+        
+    
+        var popup_0f2595c71ca288529844d5db516b7bfc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_908d01d0f9a3283165075dbab1d095c0 = $(`<div id="html_908d01d0f9a3283165075dbab1d095c0" style="width: 100.0%; height: 100.0%;">     <b>Préfecture :</b> Yomou<br>     <b>Région :</b> N'Zérékoré<br>     <b>Groupe K-Means :</b> 2     </div>`)[0];
+                popup_0f2595c71ca288529844d5db516b7bfc.setContent(html_908d01d0f9a3283165075dbab1d095c0);
+            
+        
+
+        circle_marker_aa313d6299d88474ecbb918819f26c51.bindPopup(popup_0f2595c71ca288529844d5db516b7bfc)
+        ;
+
+        
+    
+    
+            circle_marker_aa313d6299d88474ecbb918819f26c51.bindTooltip(
+                `<div>
+                     Yomou
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

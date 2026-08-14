@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Fichiers temporaires
+*.tmp
+*.log
+
+# Données sources volumineuses
+data/raw/*.pdf
+
+# Fichiers système
+.DS_Store
+Thumbs.db
